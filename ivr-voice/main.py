@@ -226,7 +226,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Twilio Voice RAG Integration", lifespan=lifespan)
 
-# Mount static files for audio serving
+# Ensure audio directory exists before mounting StaticFiles
+os.makedirs("audio_files", exist_ok=True)
 app.mount("/audio", StaticFiles(directory="audio_files"), name="audio")
 
 @app.get("/")
