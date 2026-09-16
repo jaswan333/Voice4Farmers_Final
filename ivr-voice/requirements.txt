@@ -6,3 +6,4 @@ deep-translator
 gtts
 python-dotenv
 requests
+python-multipart
