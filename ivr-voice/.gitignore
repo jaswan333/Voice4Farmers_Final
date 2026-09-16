@@ -46,3 +46,7 @@ Thumbs.db
 
 # Twilio
 .twilio-cli
+
+# Generated Audio Files
+audio_files/*.mp3
+temp_audio/*.mp3

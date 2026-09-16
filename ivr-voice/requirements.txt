@@ -5,3 +5,4 @@ httpx
 deep-translator
 gtts
 python-dotenv
+requests

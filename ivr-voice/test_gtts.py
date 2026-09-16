@@ -1,41 +1,51 @@
 import os
+import sys
 from gtts import gTTS
-from deep_translator import GoogleTranslator
+from main import _translate
 
 def test_gtts():
-    print("Testing gTTS Tamil TTS...")
+    print("Testing Translation & gTTS Integration...")
     
     try:
-        # Test text
-        english_text = "Rice farming requires proper irrigation."
-        print(f"English text: {english_text}")
+        # Test 1: English to Tamil
+        english_text = "Rice farming requires proper irrigation and nitrogen management."
+        print(f"Original text: {english_text}")
         
-        # Translate to Tamil
-        tamil_text = GoogleTranslator(source='en', target='ta').translate(english_text)
-        print("Tamil translation successful")
+        tamil_text = _translate(english_text, 'en', 'ta')
+        print(f"Tamil translation successful (length: {len(tamil_text)} chars)")
         
-        # Generate audio
+        # Test 2: Tamil to English (farmer speech simulation)
+        farmer_speech = "தக்காளி செடியயின் இலைகள் மஞ்சளாகி விட்டது"
+        translated_to_en = _translate(farmer_speech, 'ta', 'en')
+        print(f"Farmer speech translation (TA->EN): '{translated_to_en}'")
+        
+        # Test 3: Generate Tamil Audio via gTTS
         print("Generating Tamil audio with gTTS...")
         tts = gTTS(text=tamil_text, lang='ta')
-        
-        # Save test file
         os.makedirs("test_audio", exist_ok=True)
-        test_file = "test_audio/gtts_tamil_test.mp3"
+        test_file = os.path.join("test_audio", "gtts_tamil_test.mp3")
         tts.save(test_file)
         
         print(f"Audio generated successfully: {test_file}")
         print(f"File size: {os.path.getsize(test_file)} bytes")
         
+        # Test 4: English to Hindi
+        hindi_text = _translate(english_text, 'en', 'hi')
+        print(f"Hindi translation successful (length: {len(hindi_text)} chars)")
+
         return True
         
     except Exception as e:
         print(f"Test failed: {e}")
+        import traceback
+        traceback.print_exc()
         return False
 
 if __name__ == "__main__":
     success = test_gtts()
     if success:
-        print("\ngTTS integration is working!")
-        print("Ready to start the server.")
+        print("\nAll translation and gTTS tests PASSED!")
+        print("Ready for deployment.")
     else:
-        print("\ngTTS integration failed!")
+        print("\nIntegration tests failed!")
+        sys.exit(1)

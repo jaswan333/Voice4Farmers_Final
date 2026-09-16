@@ -14,13 +14,14 @@ def cleanup_old_audio_files(max_age_minutes=10):
     max_age_seconds = max_age_minutes * 60
     
     for filename in os.listdir(audio_dir):
-        if filename.endswith('.mp3'):
+        if filename.endswith('.mp3') and not filename.startswith('static_'):
             file_path = os.path.join(audio_dir, filename)
-            file_age = current_time - os.path.getctime(file_path)
-            
-            if file_age > max_age_seconds:
-                try:
-                    os.remove(file_path)
-                    logger.info(f"Cleaned up old audio file: {filename}")
-                except Exception as e:
-                    logger.error(f"Failed to cleanup {filename}: {e}")
+            if os.path.isfile(file_path):
+                file_age = current_time - os.path.getctime(file_path)
+                
+                if file_age > max_age_seconds:
+                    try:
+                        os.remove(file_path)
+                        logger.info(f"Cleaned up old audio file: {filename}")
+                    except Exception as e:
+                        logger.error(f"Failed to cleanup {filename}: {e}")
